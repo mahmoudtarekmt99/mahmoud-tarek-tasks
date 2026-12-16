@@ -1,5 +1,5 @@
 // Service worker for ملف مهام محمود طارق (PWA install + offline shell)
-const CACHE = 'mahmoud-tasks-v1';
+const CACHE = 'mahmoud-tasks-v2';
 const APP_SHELL = [
   './',
   './index.html',
