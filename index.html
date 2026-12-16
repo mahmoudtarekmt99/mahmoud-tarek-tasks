@@ -108,6 +108,28 @@ border-radius:14px;padding:8px 2px;font-family:"Cairo";font-weight:800;line-heig
 .tl .d small{display:block;font-size:.8rem;font-weight:700}
 .tl p{margin:2px 0 0;color:var(--muted)}
 
+/* جدول الحصص الخاصة */
+.lessons-summary{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+@media(min-width:720px){.lessons-summary{grid-template-columns:1fr 1fr}}
+.lesson-total{font-family:"Cairo";font-size:1.45rem;font-weight:900;color:var(--teal)}
+.lesson-grand{background:linear-gradient(135deg,var(--teal2),#0b6e6b);color:#fff;border-radius:20px;
+padding:18px;text-align:center;margin-bottom:12px}
+.lesson-grand .lesson-total{color:#fff;font-size:2rem}
+.tracker{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.tracker h3{font-size:1.2rem;font-weight:800;margin-bottom:4px}
+.tracker .hint{color:var(--muted);margin:0 0 12px}
+.week-row{display:grid;grid-template-columns:1fr 86px 86px 44px;gap:8px;align-items:center;
+padding:10px 0;border-bottom:1px dashed var(--line)}
+.week-row:last-child{border-bottom:0}
+.week-row.head{font-family:"Cairo";font-weight:800;color:var(--muted);font-size:.92rem;padding-top:0}
+.week-row label{font-weight:700}
+.week-row input[type="number"]{width:100%;min-height:50px;border:2px solid var(--line);border-radius:12px;
+background:var(--soft);color:var(--ink);font:inherit;font-weight:800;text-align:center;padding:6px}
+.week-row input[type="number"]:focus{border-color:var(--teal);outline:none}
+.week-row input[type="checkbox"]{width:30px;height:30px;accent-color:var(--teal);justify-self:center}
+@media(max-width:480px){.week-row{grid-template-columns:1fr 68px 68px 38px;gap:6px}
+.week-row.head{font-size:.82rem}}
+
 footer{margin-top:40px;text-align:center;color:var(--muted)}
 footer b{font-family:"Cairo";color:var(--teal);font-size:1.1rem}
 @media(prefers-reduced-motion:reduce){.btn:active,.quick a:active{transform:none}}
@@ -127,6 +149,9 @@ footer b{font-family:"Cairo";color:var(--teal);font-size:1.1rem}
     <a href="#my-folder">
       <span class="ico amber"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
       📁 ملفاتي وشهاداتي</a>
+    <a href="#private-lessons">
+      <span class="ico teal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 15h4M7 18h7"/></svg></span>
+      📅 جدول الحصص الخاصة</a>
     <a href="https://mahmoudtarekmt99.github.io/1000-words-and-sentences/" target="_blank" rel="noopener">
       <span class="ico blue"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
       موقع 1000 كلمة</a>
@@ -337,6 +362,66 @@ footer b{font-family:"Cairo";color:var(--teal);font-size:1.1rem}
   </section>
 
 
+  <!-- جدول الحصص الخاصة -->
+  <section data-sec id="private-lessons">
+    <h2>📅 جدول الحصص الخاصة</h2>
+    <div class="lessons-summary">
+      <article class="card" data-status="work">
+        <span class="badge b-work">الحصة 80 ريال</span>
+        <h3>أستاذ عبدالله الشهراني — لأولاده</h3>
+        <p>الأسبوع الأول: 5 حصص · الأسبوع الحالي: 4 حصص</p>
+        <p class="lesson-total"><span id="abdullah-count">9</span> حصص = <span id="abdullah-total">720</span> ريال</p>
+      </article>
+      <article class="card" data-status="work">
+        <span class="badge b-work">الحصة 50 ريال</span>
+        <h3>فراس</h3>
+        <p>الأسبوع الأول: 4 حصص · الأسبوع الحالي: 4 حصص</p>
+        <p class="lesson-total"><span id="firas-count">8</span> حصص = <span id="firas-total">400</span> ريال</p>
+      </article>
+    </div>
+    <div class="lesson-grand" data-status="work">
+      <h3>إجمالي الحصص الخاصة</h3>
+      <p class="lesson-total"><span id="lessons-grand-total">1120</span> ريال</p>
+    </div>
+    <div class="tracker" data-status="work">
+      <h3>متابعة كل أسبوع لحد نهاية الشهر</h3>
+      <p class="hint">اكتب عدد الحصص في كل أسبوع وعلّم ✓ لما الأسبوع يخلص. بيتحفظ على جهازك وبيتحسب لوحده.</p>
+      <div class="week-row head" aria-hidden="true">
+        <span>الأسبوع</span><span>الشهراني</span><span>فراس</span><span>تم</span>
+      </div>
+      <div class="week-row">
+        <label for="abdullah-w1">الأسبوع الأول</label>
+        <input type="number" id="abdullah-w1" data-student="abdullah" min="0" max="30" inputmode="numeric" value="5" aria-label="حصص عبدالله الشهراني الأسبوع الأول">
+        <input type="number" id="firas-w1" data-student="firas" min="0" max="30" inputmode="numeric" value="4" aria-label="حصص فراس الأسبوع الأول">
+        <input type="checkbox" id="done-w1" aria-label="الأسبوع الأول تم">
+      </div>
+      <div class="week-row">
+        <label for="abdullah-w2">الأسبوع الحالي</label>
+        <input type="number" id="abdullah-w2" data-student="abdullah" min="0" max="30" inputmode="numeric" value="4" aria-label="حصص عبدالله الشهراني الأسبوع الحالي">
+        <input type="number" id="firas-w2" data-student="firas" min="0" max="30" inputmode="numeric" value="4" aria-label="حصص فراس الأسبوع الحالي">
+        <input type="checkbox" id="done-w2" aria-label="الأسبوع الحالي تم">
+      </div>
+      <div class="week-row">
+        <label for="abdullah-w3">الأسبوع الثالث</label>
+        <input type="number" id="abdullah-w3" data-student="abdullah" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="حصص عبدالله الشهراني الأسبوع الثالث">
+        <input type="number" id="firas-w3" data-student="firas" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="حصص فراس الأسبوع الثالث">
+        <input type="checkbox" id="done-w3" aria-label="الأسبوع الثالث تم">
+      </div>
+      <div class="week-row">
+        <label for="abdullah-w4">الأسبوع الرابع</label>
+        <input type="number" id="abdullah-w4" data-student="abdullah" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="حصص عبدالله الشهراني الأسبوع الرابع">
+        <input type="number" id="firas-w4" data-student="firas" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="حصص فراس الأسبوع الرابع">
+        <input type="checkbox" id="done-w4" aria-label="الأسبوع الرابع تم">
+      </div>
+      <div class="week-row">
+        <label for="abdullah-w5">لحد نهاية الشهر</label>
+        <input type="number" id="abdullah-w5" data-student="abdullah" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="حصص عبدالله الشهراني لحد نهاية الشهر">
+        <input type="number" id="firas-w5" data-student="firas" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="حصص فراس لحد نهاية الشهر">
+        <input type="checkbox" id="done-w5" aria-label="نهاية الشهر تم">
+      </div>
+    </div>
+  </section>
+
   <!-- ٥ ملفاتي -->
   <section data-sec id="my-folder">
     <h2>📁 ملفاتي — شهاداتي والسيرة الذاتية</h2>
@@ -430,6 +515,43 @@ footer b{font-family:"Cairo";color:var(--teal);font-size:1.1rem}
     apply();
   });
   apply();
+})();
+</script>
+<script>
+(function(){
+  var KEY='mahmoud-private-lessons-v1',PRICE={abdullah:80,firas:50},
+  inputs=[].slice.call(document.querySelectorAll('#private-lessons input')),
+  saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){saved={};}
+  inputs.forEach(function(el){
+    if(Object.prototype.hasOwnProperty.call(saved,el.id)){
+      if(el.type==='checkbox')el.checked=!!saved[el.id];else el.value=saved[el.id];
+    }
+  });
+  function count(student){
+    return inputs.filter(function(el){return el.getAttribute('data-student')===student;})
+      .reduce(function(sum,el){return sum+(parseInt(el.value,10)||0);},0);
+  }
+  function update(save){
+    var a=count('abdullah'),f=count('firas');
+    document.getElementById('abdullah-count').textContent=a;
+    document.getElementById('abdullah-total').textContent=a*PRICE.abdullah;
+    document.getElementById('firas-count').textContent=f;
+    document.getElementById('firas-total').textContent=f*PRICE.firas;
+    document.getElementById('lessons-grand-total').textContent=
+      a*PRICE.abdullah+f*PRICE.firas;
+    if(save){
+      var data={};
+      inputs.forEach(function(el){
+        data[el.id]=el.type==='checkbox'?el.checked:el.value;});
+      try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}
+    }
+  }
+  inputs.forEach(function(el){
+    el.addEventListener('input',function(){update(true);});
+    el.addEventListener('change',function(){update(true);});
+  });
+  update(false);
 })();
 </script>
 <script>
