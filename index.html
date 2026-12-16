@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ملف مهام محمود طارق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#102a38;--muted:#55707f;--teal:#0b6e6b;--teal2:#073f4a;
+--amber:#e9a13b;--amber-bg:#fdf0da;--green:#178a4c;--green-bg:#e2f4e9;--blue:#1769c2;--blue-bg:#e3effc;
+--red:#c0392b;--red-bg:#fbe7e4;--purple:#6d4fc2;--purple-bg:#ece7fb;--line:#d6e2ea;--soft:#e8f0f4}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1820;--card:#132630;--ink:#eaf3f8;--muted:#a9bfcc;
+--teal:#2bb3ac;--amber-bg:#3a2c14;--green:#4cc984;--green-bg:#123324;--blue:#6aa9ec;--blue-bg:#152d47;
+--red:#f08a7d;--red-bg:#3d1d18;--purple:#b39df0;--purple-bg:#2a2148;--line:#24414f;--soft:#1a3442}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+font-size:17px;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Cairo",sans-serif;margin:0;line-height:1.35}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px 48px}
+
+/* رأس بسيط */
+.hero{background:linear-gradient(135deg,var(--teal2),#0b6e6b);color:#fff;text-align:center;
+padding:30px 18px 24px;border-radius:0 0 26px 26px}
+.hero h1{font-size:clamp(1.9rem,7vw,2.8rem);font-weight:900}
+.hero p{margin:8px auto 0;opacity:.94;max-width:520px}
+.hero .date{display:inline-block;margin-top:14px;background:rgba(0,0,0,.22);
+padding:5px 16px;border-radius:999px;font-weight:700;font-size:.95rem}
+
+/* أزرار كبيرة سريعة */
+.quick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0 4px}
+.quick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+min-height:112px;padding:14px 8px;background:var(--card);border:2px solid var(--line);
+border-radius:22px;text-decoration:none;color:var(--ink);font-family:"Cairo";
+font-weight:800;font-size:1rem;text-align:center;line-height:1.4}
+.quick a:active{border-color:var(--teal);transform:scale(.97)}
+.quick .ico{display:flex;align-items:center;justify-content:center;width:56px;height:56px;
+border-radius:18px;color:#fff;flex:none}
+.ico.teal{background:#0b6e6b}.ico.amber{background:#d98a1f}.ico.blue{background:#1769c2}
+.ico.purple{background:#6d4fc2}.ico.dark{background:#24292f}.ico.red{background:#c0392b}
+@media(max-width:380px){.quick{grid-template-columns:1fr 1fr}.quick a{min-height:104px}}
+
+/* بحث وفلترة */
+.tools{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 8px}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);
+border:2px solid var(--line);border-radius:16px;padding:2px 16px}
+.search:focus-within{border-color:var(--teal)}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;min-width:0;border:0;background:none;color:var(--ink);
+font:inherit;min-height:52px;outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{flex:1 1 auto;border:2px solid var(--line);background:var(--card);color:var(--ink);
+font:inherit;font-weight:800;padding:10px 14px;min-height:50px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.count{color:var(--muted);font-size:.95rem;margin:8px 2px 0;font-weight:600}
+
+/* أقسام وكروت */
+section{margin-top:28px}
+section>h2{font-size:1.5rem;font-weight:800;margin-bottom:12px}
+section>h2::before{content:"";display:inline-block;width:8px;height:26px;border-radius:4px;
+background:var(--amber);margin-inline-end:10px;vertical-align:-4px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;
+padding:18px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:1.18rem;font-weight:800}
+.card p,.card li{color:var(--muted)}
+.card p{margin:0}
+.card ul{margin:0;padding-inline-start:22px}
+.badge{align-self:flex-start;font-size:.88rem;font-weight:800;padding:4px 14px;border-radius:999px}
+.b-done{background:var(--green-bg);color:var(--green)}
+.b-work{background:var(--blue-bg);color:var(--blue)}
+.b-wait{background:var(--amber-bg);color:#b06f10}
+@media(prefers-color-scheme:dark){.b-wait{color:var(--amber)}}
+.b-block{background:var(--red-bg);color:var(--red)}
+.b-soon{background:var(--purple-bg);color:var(--purple)}
+.next{background:var(--soft);border-radius:14px;padding:10px 14px}
+.next b{color:var(--teal)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:auto;
+padding:12px 18px;border-radius:14px;background:var(--teal);color:#fff;text-decoration:none;
+font-family:"Cairo";font-weight:800;font-size:1.05rem;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:var(--soft);color:var(--teal)}
+.btns{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.btns .btn{margin-top:0}
+.hidden{display:none!important}
+.empty{text-align:center;color:var(--muted);padding:36px 10px;font-size:1.1rem}
+
+/* مواعيد */
+.timeline{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 18px}
+.tl{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--line)}
+.tl:last-child{border-bottom:0}
+.tl .d{flex:none;width:78px;text-align:center;background:var(--amber-bg);color:#b06f10;
+border-radius:14px;padding:8px 2px;font-family:"Cairo";font-weight:800;line-height:1.35}
+@media(prefers-color-scheme:dark){.tl .d{color:var(--amber)}}
+.tl .d small{display:block;font-size:.8rem;font-weight:700}
+.tl p{margin:2px 0 0;color:var(--muted)}
+
+footer{margin-top:40px;text-align:center;color:var(--muted)}
+footer b{font-family:"Cairo";color:var(--teal);font-size:1.1rem}
+@media(prefers-reduced-motion:reduce){.btn:active,.quick a:active{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>ملف مهام محمود طارق</h1>
+  <p>كل شغلك في مكان واحد يا محمود بيه — اضغط على أي زر توصل على طول.</p>
+  <span class="date">آخر تحديث: الأربعاء 16 ديسمبر 2026</span>
+</header>
+
+<div class="wrap">
+
+  <nav class="quick" aria-label="روابط سريعة">
+    <a href="https://mahmoudtarekmt99.github.io/1000-words-and-sentences/" target="_blank" rel="noopener">
+      <span class="ico blue"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+      موقع 1000 كلمة</a>
+    <a href="https://mahmoudtarekmt99.github.io/mahmoud-tarek-english-library/" target="_blank" rel="noopener">
+      <span class="ico purple"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
+      مكتبة الإنجليزي</a>
+    <a href="https://github.com/mahmoudtarekmt99" target="_blank" rel="noopener">
+      <span class="ico dark"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
+      حسابي على GitHub</a>
+    <a href="https://drive.google.com/drive/folders/1iMWFN-0wWgz8gOdsvPKtkTnrtCtcAPtU" target="_blank" rel="noopener">
+      <span class="ico teal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5l5 2.5-5 2.5z"/><path d="M12 17v3M8 21h8"/></svg></span>
+      عروض خامس — درايف</a>
+    <a href="https://drive.google.com/drive/folders/1BHxCXtXduhooGQs_L7wBpAUXXPRfwTds" target="_blank" rel="noopener">
+      <span class="ico amber"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+      أوراق العمل — درايف</a>
+    <a href="https://create.kahoot.it/details/grade-5-unit-2-plant-a-seed/c2d0784d-2a7f-4d04-9d32-7dfecf54b3fa" target="_blank" rel="noopener">
+      <span class="ico red"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v4a6 6 0 0 1-12 0z"/><path d="M6 5H3a3 3 0 0 0 3 4M18 5h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4l.5 4h-5z"/></svg></span>
+      Kahoot خامس</a>
+  </nav>
+
+  <div class="tools">
+    <label class="search">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="دوّر على مهمة… مثال: Kahoot" aria-label="بحث في المهام">
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="فلترة حسب الحالة">
+      <button class="chip" data-f="all" aria-pressed="true">الكل</button>
+      <button class="chip" data-f="done" aria-pressed="false">تم</button>
+      <button class="chip" data-f="wait" aria-pressed="false">مستني منك</button>
+      <button class="chip" data-f="soon" aria-pressed="false">جاي قريب</button>
+      <button class="chip" data-f="work" aria-pressed="false">متابعة</button>
+      <button class="chip" data-f="block" aria-pressed="false">متوقف</button>
+    </div>
+    <p class="count" id="count"></p>
+  </div>
+
+  <!-- ١ دلوقتي -->
+  <section data-sec>
+    <h2>دلوقتي</h2>
+    <div class="grid">
+      <article class="card" data-status="done">
+        <span class="badge b-done">تم اليوم</span>
+        <h3>تصحيح منصة إتقان: 71 تسليم</h3>
+        <p>خلصوا كلهم وبقى بانتظار التصحيح <b>صفر</b>: رابع A ‏12 · B ‏6 · C ‏18 · D ‏15 · خامس A ‏18 · ثالث متوسط 2.</p>
+        <div class="next"><b>الخطوة الجاية:</b> الرد الجاهز للإدارة عندك في الشات — انسخه وابعهته.</div>
+      </article>
+
+      <article class="card" data-status="wait">
+        <span class="badge b-wait">مستني منك</span>
+        <h3>خطط سادس — الفصل الثاني</h3>
+        <p>12 خطة جاهزة ولسه ما اتبعتتش لرُمي محجوب. راجع التواريخ الأول.</p>
+        <ul>
+          <li>النصف الأول: الخميس 24 ديسمبر</li>
+          <li>النصف الثاني: الخميس 31 ديسمبر</li>
+          <li>النهائي: الثلاثاء 5 يناير 2027</li>
+        </ul>
+        <div class="next"><b>الخطوة الجاية:</b> قولّي «ابعت» وأجهّز الإرسال.</div>
+      </article>
+
+      <article class="card" data-status="block">
+        <span class="badge b-block">متوقف — محتاجك</span>
+        <h3>ألعاب Wordwall</h3>
+        <p>الموقع واقف على تحقق «Verify you are human»، فلسه مفيش ألعاب جاهزة — اللي في العروض أسئلة احتياطية بس.</p>
+        <div class="next"><b>الخطوة الجاية:</b> عدّي التحقق بنفسك، وأنا أعمل الألعاب بعدها.</div>
+      </article>
+
+      <article class="card" data-status="wait">
+        <span class="badge b-wait">مستني تسجيلك</span>
+        <h3>فيديو مكة بصوتك</h3>
+        <p>الفيديو الأول جاهز والسكريبت المرتب عندك في الشات.</p>
+        <div class="next"><b>الخطوة الجاية:</b> سجّل الريكورد وابعهته، وأركّب الفيديو التاني.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ٢ شغلي وروابطي -->
+  <section data-sec>
+    <h2>شغلي وروابطي</h2>
+    <div class="grid">
+      <article class="card" data-status="done">
+        <span class="badge b-done">تم</span>
+        <h3>خامس — الوحدات 2 إلى 6</h3>
+        <p>كل وحدة 7 دروس وحوالي 120 شريحة تفاعلية متحركة، فيديو قصة، ولعبة Kahoot رابطها جوه العرض.</p>
+        <ul>
+          <li>2: Plant a Seed · 3: The Best T-Shirt</li>
+          <li>4: Our Planet · 5: Reuse and Recycle</li>
+          <li>6: Crazy about Wildlife!</li>
+        </ul>
+        <div class="btns">
+          <a class="btn" href="https://drive.google.com/drive/folders/1iMWFN-0wWgz8gOdsvPKtkTnrtCtcAPtU" target="_blank" rel="noopener">افتح مجلد الدرايف</a>
+          <a class="btn alt" href="https://create.kahoot.it/details/grade-5-unit-2-plant-a-seed/c2d0784d-2a7f-4d04-9d32-7dfecf54b3fa" target="_blank" rel="noopener">Kahoot الوحدة 2</a>
+        </div>
+      </article>
+
+      <article class="card" data-status="done">
+        <span class="badge b-done">تم</span>
+        <h3>ثالث متوسط — ريفيجن الوحدة 6</h3>
+        <p>113 شريحة متحركة + فيديو اتجاهات + Kahoot ‏12 سؤال جوه العرض. النسخة الخفيفة (3.8 ميجا) عندك في الشات لو الأصلية علّقت.</p>
+      </article>
+
+      <article class="card" data-status="done">
+        <span class="badge b-done">تم</span>
+        <h3>رابع — Finn's Letter</h3>
+        <p>الوحدة 8 درس 5: فيديو عائلة سعودية ولعبة Kahoot ‏12 سؤال.</p>
+        <a class="btn" href="https://create.kahoot.it/details/grade-4-unit-8-lesson-5-finn-s-letter/3079a2e4-fda1-488b-85ca-1218729c41e1" target="_blank" rel="noopener">افتح لعبة Kahoot</a>
+      </article>
+
+      <article class="card" data-status="done">
+        <span class="badge b-done">تم</span>
+        <h3>أوراق العمل من 15 للنهاية</h3>
+        <p>7 عروض تفاعلية: رابع 15–18، خامس 15–16، ثالث متوسط 15. مفاتيح الإجابة مخفية للمعلم.</p>
+        <a class="btn" href="https://drive.google.com/drive/folders/1BHxCXtXduhooGQs_L7wBpAUXXPRfwTds" target="_blank" rel="noopener">افتح مجلد الدرايف</a>
+      </article>
+
+      <article class="card" data-status="done">
+        <span class="badge b-done">منشور وشغال</span>
+        <h3>موقع 1000 كلمة وجملة</h3>
+        <p>100 يوم × 10 كلمات بصورة وترجمة ونطق واختبار يومي. الطالب بيكتب اسمه ويبعتلك تقريره واتساب.</p>
+        <a class="btn" href="https://mahmoudtarekmt99.github.io/1000-words-and-sentences/" target="_blank" rel="noopener">افتح الموقع</a>
+      </article>
+
+      <article class="card" data-status="done">
+        <span class="badge b-done">منشور وشغال</span>
+        <h3>مكتبة محمود طارق للإنجليزي</h3>
+        <p>اختبار تحديد مستوى، خطة لكل مستوى، مهارات أربع، قواعد بالعربي، وفيديوهات.</p>
+        <a class="btn" href="https://mahmoudtarekmt99.github.io/mahmoud-tarek-english-library/" target="_blank" rel="noopener">افتح المكتبة</a>
+      </article>
+
+      <article class="card" data-status="work">
+        <span class="badge b-work">متابعة</span>
+        <h3>منصة إتقان وملف الإنجاز</h3>
+        <p>تحضيرات وواجبات وحصص مباشرة لفصولك (137 طالب)، وملف الإنجاز شغال: مبادرات وشهادات وتخطيط.</p>
+        <div class="next"><b>لسه:</b> واجبات بأثر رجعي، وباقي الشهادات والشواهد.</div>
+      </article>
+
+      <article class="card" data-status="block">
+        <span class="badge b-block">متوقف — من المنصة</span>
+        <h3>تخزين ملفات المنصة بايظ</h3>
+        <p>الملفات بتظهر في القوائم بس بتفتح بـ«Bucket not found». إدارة المنصة لازم تصلّحه.</p>
+        <div class="next"><b>الخطوة الجاية:</b> بلّغ الإدارة، وأول ما يتصلح أعيد الرفع.</div>
+      </article>
+
+      <article class="card" data-status="done">
+        <span class="badge b-done">تم</span>
+        <h3>ثالث متوسط — اختبارات وتعابير</h3>
+        <p>نماذج اختبارات سابقة والتعابير المقررة عندك في الشات. التركيز: Your Life Story وYour lifestyle.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ٣ مواعيد جاية -->
+  <section data-sec>
+    <h2>مواعيد جاية</h2>
+    <div class="timeline">
+      <div class="tl" data-status="soon"><div class="d">22<small>ديسمبر</small></div>
+        <div><h3>ورشة خالد عبد الناصر</h3><p>التعليم المتمايز — تدريب قسم الإنجليزي.</p></div></div>
+      <div class="tl" data-status="soon"><div class="d">24<small>ديسمبر</small></div>
+        <div><h3>تسليم النصف الأول من خطط سادس</h3><p>لرُمي محجوب، والمراجعة عند أحمد عبد الحليم.</p></div></div>
+      <div class="tl" data-status="soon"><div class="d">29<small>ديسمبر</small></div>
+        <div><h3>ورشة عمرو حمدي — بلوم</h3><p>الحزمة جاهزة. لسه تأكيد الوقت والمنصة والرابط قبل 28 ديسمبر.</p></div></div>
+      <div class="tl" data-status="soon"><div class="d">31<small>ديسمبر</small></div>
+        <div><h3>تسليم النصف الثاني من خطط سادس</h3><p>لقائد الفريق.</p></div></div>
+      <div class="tl" data-status="soon"><div class="d">5<small>يناير 2027</small></div>
+        <div><h3>النسخ النهائية لخطط سادس</h3><p>آخر موعد للنسخ المعتمدة.</p></div></div>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <article class="card" data-status="done">
+        <span class="badge b-done">تم 15 ديسمبر</span>
+        <h3>ورشة تويوسي — الطلاقة</h3>
+        <p>العرض اتسلم والورشة اتعقدت.</p>
+      </article>
+      <article class="card" data-status="done">
+        <span class="badge b-done">جاهز</span>
+        <h3>ورشة الذكاء الاصطناعي للمعلمين</h3>
+        <p>عرض عربي كامل بفيديوهات و15 أداة — لسه من غير تاريخ.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ٤ متابعاتي -->
+  <section data-sec>
+    <h2>متابعاتي</h2>
+    <div class="grid">
+      <article class="card" data-status="work">
+        <span class="badge b-work">متابعة كل 3 ساعات</span>
+        <h3>الوظائف وردود الإيميل</h3>
+        <p>اتقدم على الوظائف المختارة، والسيرة الذاتية جاهزة. أي رد بيوصلك تقرير بيه على طول.</p>
+      </article>
+      <article class="card" data-status="work">
+        <span class="badge b-work">كل يوم الصبح</span>
+        <h3>تدريب طلاقة الإنجليزي</h3>
+        <p>فيديو shadowing و5 تعبيرات وموضوع كلام — وصلنا لليوم الخامس.</p>
+        <div class="next"><b>مستني منك:</b> ريكورد اليوم الثالث والرابع، دقيقة لكل واحد.</div>
+      </article>
+      <article class="card" data-status="wait">
+        <span class="badge b-wait">مستني خطوتك</span>
+        <h3>كورس From Zero to Hero</h3>
+        <p>حزمة الطباعة وردود الإطلاق جاهزة.</p>
+        <div class="next"><b>الخطوة الجاية:</b> اطبع نسخة تجريبية، امسح 3 أكواد QR، وابعت سعر النسخة.</div>
+      </article>
+      <article class="card" data-status="wait">
+        <span class="badge b-wait">مستني رد الورشة</span>
+        <h3>شباك UPVC</h3>
+        <p>قائمة الفحص والرسالة الجاهزة عندك.</p>
+        <div class="next"><b>تنبيه:</b> ما تدفعش عربون قبل الرد كتابةً على الزجاج والتسليح والضمان.</div>
+      </article>
+    </div>
+  </section>
+
+  <p class="empty hidden" id="empty">مفيش حاجة مطابقة يا محمود بيه — جرّب كلمة تانية.</p>
+
+  <footer>
+    <p><b>ملف مهام محمود طارق</b><br>عايز تضيف أو تحدّث حاجة؟ قولّي في الشات وأنا أحدثه على طول.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var q=document.getElementById('q'),chips=document.getElementById('chips'),
+  count=document.getElementById('count'),empty=document.getElementById('empty'),
+  items=[].slice.call(document.querySelectorAll('[data-status]')),
+  secs=[].slice.call(document.querySelectorAll('[data-sec]')),filter='all';
+  function apply(){
+    var term=q.value.trim().toLowerCase(),shown=0;
+    items.forEach(function(el){
+      var show=(filter==='all'||el.getAttribute('data-status')===filter)&&
+               (!term||el.textContent.toLowerCase().indexOf(term)>-1);
+      el.classList.toggle('hidden',!show); if(show)shown++;
+    });
+    secs.forEach(function(s){
+      s.classList.toggle('hidden',!s.querySelector('[data-status]:not(.hidden)'));
+    });
+    empty.classList.toggle('hidden',shown>0);
+    count.textContent=shown===items.length?'كل المهام ظاهرة ('+items.length+')'
+                                          :'ظاهر '+shown+' من '+items.length;
+  }
+  q.addEventListener('input',apply);
+  chips.addEventListener('click',function(e){
+    var b=e.target.closest('.chip'); if(!b)return;
+    filter=b.getAttribute('data-f');
+    [].forEach.call(chips.children,function(c){
+      c.setAttribute('aria-pressed',c===b?'true':'false');});
+    apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
